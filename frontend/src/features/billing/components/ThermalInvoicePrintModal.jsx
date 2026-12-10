@@ -28,7 +28,7 @@ export const ThermalInvoicePrintModal = ({ isOpen, onClose, sale }) => {
           {/* Header */}
           <div className="text-center border-b border-dashed border-slate-300 pb-4 mb-4">
             <h2 className="text-base font-black tracking-wider uppercase text-slate-900">
-              PharmaFlow Clinical Dispensary
+              Rohit Pharma Clinical Dispensary
             </h2>
             <p className="text-[11px] text-slate-500">
               License #PH-2026-9921 • GSTIN: 29AAACA1122Q1ZB
@@ -136,7 +136,7 @@ export const ThermalInvoicePrintModal = ({ isOpen, onClose, sale }) => {
 
           {/* Footer note */}
           <div className="text-center text-[10px] text-slate-400 pt-3 border-t border-dashed border-slate-300 space-y-0.5">
-            <p className="font-semibold text-slate-600">*** Thank You For Choosing PharmaFlow ***</p>
+            <p className="font-semibold text-slate-600">*** Thank You For Choosing Rohit Pharma ***</p>
             <p>Medicines once sold cannot be returned without original cash memo.</p>
             <p>Store in a cool, dry place away from direct sunlight.</p>
           </div>

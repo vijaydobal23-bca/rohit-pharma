@@ -738,7 +738,7 @@ const PosBillingPage = () => {
                     Scan dynamic QR with any UPI app
                   </p>
                   <p className="text-[11px] text-slate-400">
-                    UPI ID: pharmaflow.pos@bank
+                    UPI ID: rohitpharma.pos@bank
                   </p>
                 </div>
               )}

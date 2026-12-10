@@ -10,11 +10,7 @@ import {
   Receipt,
   Pill,
   Boxes,
-  AlertTriangle,
-  Clock,
   ArrowRight,
-  Sparkles,
-  CheckCircle2,
   Stethoscope,
 } from "lucide-react";
 
@@ -42,54 +38,57 @@ const EmployeeDashboard = () => {
   return (
     <div className="space-y-6">
       {/* Welcome & Register Shift Banner */}
-      <div className="bg-gradient-to-r from-teal-700 via-teal-600 to-indigo-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold backdrop-blur-xs">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
+        <div className="space-y-2 relative z-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/15 text-blue-100 text-[11px] font-bold backdrop-blur-xs">
             <Stethoscope className="w-3.5 h-3.5" />
-            <span>Active Dispensary Shift</span>
+            <span>Rohit Pharma • Active Dispensary Shift</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Welcome back, {user?.name || "Pharmacist"}! 👋
+            Welcome back, {user?.name || "Pharmacist"}
           </h2>
-          <p className="text-teal-100 text-xs sm:text-sm max-w-xl">
-            Terminal register #01 is online with live FEFO batch prioritization and allergy detection.
+          <p className="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+            Terminal register #01 is online with automated FEFO batch prioritization and patient allergy detection.
           </p>
         </div>
 
         <Link
           to="/pos"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-teal-800 font-extrabold text-sm shadow-md hover:bg-teal-50 transition active:scale-[0.99] self-start sm:self-auto"
+          className="relative z-10 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-white text-slate-900 font-extrabold text-sm shadow-lg hover:bg-blue-50 transition active:scale-[0.98] self-start sm:self-auto"
         >
-          <ShoppingCart className="w-4 h-4 text-teal-600" />
+          <ShoppingCart className="w-4 h-4 text-blue-600" />
           <span>Open POS Workstation (F2)</span>
         </Link>
       </div>
 
       {loading ? (
-        <div className="p-8">
+        <div className="bg-white p-8 rounded-3xl border border-slate-200/80">
           <TableSkeleton rows={4} cols={3} />
         </div>
       ) : (
         <>
           {/* Shift Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Today's Dispensed Sales
+            <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-2 relative overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 to-indigo-600" />
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                Today&apos;s Dispensed Sales
               </span>
-              <div className="text-2xl font-black text-slate-900 tracking-tight">
+              <div className="text-3xl font-black text-slate-900 tracking-tight tabular-nums">
                 ${data?.todaySalesTotal?.toFixed(2) || "0.00"}
               </div>
-              <p className="text-[11px] text-teal-700 font-semibold">
+              <p className="text-[11px] text-blue-600 font-bold">
                 Your personal shift total
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-2 relative overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                 Prescriptions Filled Today
               </span>
-              <div className="text-2xl font-black text-teal-700 tracking-tight">
+              <div className="text-3xl font-black text-blue-700 tracking-tight tabular-nums">
                 {data?.todayTransactionsCount || 0} Bills
               </div>
               <p className="text-[11px] text-slate-500">
@@ -97,11 +96,12 @@ const EmployeeDashboard = () => {
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-2 relative overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                 Low-Stock Alerts
               </span>
-              <div className="text-2xl font-black text-amber-600 tracking-tight">
+              <div className="text-3xl font-black text-amber-600 tracking-tight tabular-nums">
                 {data?.lowStockAlerts?.length || 0} Meds
               </div>
               <p className="text-[11px] text-slate-500">
@@ -109,11 +109,12 @@ const EmployeeDashboard = () => {
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-2 relative overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose-500 to-pink-500" />
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                 FEFO Priority Batches
               </span>
-              <div className="text-2xl font-black text-rose-600 tracking-tight">
+              <div className="text-3xl font-black text-rose-600 tracking-tight tabular-nums">
                 {data?.expiringAlerts?.length || 0} Batches
               </div>
               <p className="text-[11px] text-slate-500">
@@ -126,63 +127,63 @@ const EmployeeDashboard = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Link
               to="/pos"
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 hover:shadow-md transition group block space-y-2"
+              className="p-5 rounded-3xl bg-white border border-slate-200/80 hover:border-blue-400 hover:shadow-lg hover:-translate-y-0.5 transition-all group block space-y-2.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold group-hover:scale-105 transition">
+              <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold group-hover:scale-105 transition">
                 <ShoppingCart className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-900 text-sm flex items-center justify-between">
+              <h4 className="font-extrabold text-slate-900 text-sm flex items-center justify-between">
                 <span>POS Billing Workstation</span>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-1 transition" />
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition" />
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Dispense medication, scan barcodes, apply discounts, and generate thermal cash receipts.
               </p>
             </Link>
 
             <Link
               to="/medicines"
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 hover:shadow-md transition group block space-y-2"
+              className="p-5 rounded-3xl bg-white border border-slate-200/80 hover:border-sky-400 hover:shadow-lg hover:-translate-y-0.5 transition-all group block space-y-2.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold group-hover:scale-105 transition">
+              <div className="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold group-hover:scale-105 transition">
                 <Pill className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-900 text-sm flex items-center justify-between">
+              <h4 className="font-extrabold text-slate-900 text-sm flex items-center justify-between">
                 <span>Medicine Catalog</span>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-1 transition" />
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition" />
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Look up active chemical compositions, prescription requirements, and pricing monographs.
               </p>
             </Link>
 
             <Link
               to="/inventory"
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 hover:shadow-md transition group block space-y-2"
+              className="p-5 rounded-3xl bg-white border border-slate-200/80 hover:border-indigo-400 hover:shadow-lg hover:-translate-y-0.5 transition-all group block space-y-2.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:scale-105 transition">
+              <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:scale-105 transition">
                 <Boxes className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-900 text-sm flex items-center justify-between">
-                <span>FEFO Inventory & Batches</span>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-1 transition" />
+              <h4 className="font-extrabold text-slate-900 text-sm flex items-center justify-between">
+                <span>FEFO Inventory &amp; Batches</span>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-1 transition" />
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Inspect physical shelf locations, check expiration dates, and perform manual stock adjustments.
               </p>
             </Link>
           </div>
 
           {/* Recent Shift Invoices */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="font-bold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <Receipt className="w-4 h-4 text-teal-600" />
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+              <h3 className="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
+                <Receipt className="w-4 h-4 text-blue-600" />
                 <span>Your Recent Dispensation Invoices</span>
               </h3>
               <Link
                 to="/sales"
-                className="text-xs font-bold text-teal-600 hover:text-teal-700"
+                className="text-xs font-bold text-blue-600 hover:text-blue-700"
               >
                 View Full Sales History &rarr;
               </Link>
@@ -197,18 +198,22 @@ const EmployeeDashboard = () => {
                 data?.myRecentSales?.map((sale) => (
                   <div
                     key={sale._id}
-                    className="p-3.5 flex items-center justify-between hover:bg-slate-50 transition"
+                    className="p-4 flex items-center justify-between hover:bg-slate-50/80 transition"
                   >
                     <div>
-                      <div className="font-mono font-bold text-teal-700">
+                      <div className="font-mono font-bold text-blue-700">
                         {sale.invoiceNumber}
                       </div>
-                      <div className="text-slate-500 text-[11px]">
-                        {sale.customerName} • {new Date(sale.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      <div className="text-slate-500 text-[11px] mt-0.5">
+                        {sale.customerName} •{" "}
+                        {new Date(sale.createdAt).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-black text-slate-900 text-sm">
+                      <div className="font-black text-slate-900 text-sm tabular-nums">
                         ${Number(sale.grandTotal).toFixed(2)}
                       </div>
                       <Badge
@@ -230,4 +235,3 @@ const EmployeeDashboard = () => {
 };
 
 export default EmployeeDashboard;
-
