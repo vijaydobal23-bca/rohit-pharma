@@ -51,3 +51,4 @@ const cacheMiddleware = (ttlSeconds = 120, prefix = 'cache') => {
 module.exports = {
   cacheMiddleware,
 };
+
